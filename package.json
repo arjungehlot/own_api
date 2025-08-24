@@ -1,0 +1,29 @@
+{
+  "name": "safety-analysis-backend",
+  "version": "1.0.0",
+  "description": "Node.js Express backend with MongoDB for content safety analysis using Gemini API",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.1",
+    "express": "^4.18.2",
+    "mongoose": "^8.18.0",
+    "node-fetch": "^3.3.2",
+    "nodemon": "^3.1.10"
+  },
+  "keywords": [
+    "express",
+    "mongodb",
+    "gemini",
+    "safety",
+    "content-analysis"
+  ],
+  "author": "",
+  "license": "MIT"
+}
