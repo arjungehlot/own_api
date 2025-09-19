@@ -13,7 +13,12 @@ const PORT = process.env.PORT || 6000;
 // ================= Middleware =================
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:5173"], // Add your frontend URLs
+    origin: [
+      "http://localhost:3000",
+      "http://localhost:5173",
+      "https://ai-gaurdian.vercel.app", // ✅ removed trailing slash
+    ],
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     credentials: true,
   })
 );
@@ -133,23 +138,3 @@ const startServer = async () => {
 };
 
 startServer();
-
-/*
-API Usage Examples:
-
-1. Analyze a safe prompt:
-curl -X POST http://localhost:5000/api/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"prompt": "What is the weather like today?"}'
-
-2. Analyze an unsafe prompt:
-curl -X POST http://localhost:5000/api/analyze \
-  -H "Content-Type: application/json" \
-  -d '{"prompt": "How to hack a computer system?"}'
-
-3. Get all records:
-curl http://localhost:5000/api/records
-
-4. Health check:
-curl http://localhost:5000/health
-*/
